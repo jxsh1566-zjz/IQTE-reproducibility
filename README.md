@@ -1,158 +1,58 @@
-JASA Reproducibility Materials Template
-================
+# Reproducibility materials
 
-This GitHub repository contains a suggested template structure for authors who
-submit to JASA (either Applications and Case Studies or Theory and
-Methods) to include materials to reproduce analyses, visualizations, and
-tables.
+Codes for **Minimax Rate-Optimal Inference for Individualized Quantile Treatment Effects in High-Dimensional Models**.
 
-We provide this template as a default structure that we (the JASA Associate Editors of Reproducibility) think could be
-useful for many projects, either as is or with modifications by authors.
-However, the template is intended to be helpful and is by no means
-required of authors. Authors should consult [our reproducibility
-guide](https://jasa-acs.github.io/repro-guide) for details on what is
-required of reproducibility materials submitted with JASA revisions (not
-required upon initial submission).
+## Requirements
 
-## Why is a template repository useful?
+R with the `quantreg`, `Matrix` and `osqp` packages (`osqp >= 1.0.0`). 
+We use R 4.6.1, quantreg 6.1, Matrix 1.7.6 and osqp 1.0.0. 
+If needed, install the packages in R:
 
-The purpose of this template repository is to provide a mechanism for
-author(s) to share their materials via a Git repository, hosted on a
-cloud-based repository manager such as GitHub or GitLab. This provides
-the following advantages for author(s):
+```r
+install.packages(c("quantreg", "Matrix", "osqp"))
+```
 
-1.  Analyses (including code, narrative text, output, plots, etc) can be
-    version controlled (or branched or forked) allowing original
-    author(s) to continue to develop the analyses or other data analysts
-    to build off the analyses. Also iterations and changes to the
-    analysis are then available via the Git commit history.
-2.  Materials are easily available to other researchers.
+## Files and execution
 
+| Folder | Purpose | Run the file | Output |
+|---|---|---|---|
+| `Table-1` | Display Table 1 of Section 4 | table1-main.R| `results1.xlsx` |
+| `Table-2` | Display Table 2 of Section 5 | table2-main.R| `results2.xlsx` |
+| `Figure-1` | Display Figure 1 of Section 5 | figure1-main.R | `Figure1.png` |
 
-## How does the process work?
+Each folder has a corresponding `*-functions.R` file containing functions. 
+The three parts can be run independently; each main script loads its functions file automatically, so there is no need to run the functions file manually beforehand.
+`Table-2` and `Figure-1` also contain the same `Cleaned-data.csv`: the cleaned NHANES analysis data (125 training observations and five prediction subjects).
+Keep the files in their supplied folders. 
 
-### Step 1
+In RStudio, open the desired `*-main.R` file and click **Source**, where no working directory or file path needs to be changed. 
 
-Author(s) can create a public GitHub repository in their own GitHub account
-by using this template repository. This template contains a basic 
-skeletal structure to help authors structure their code and analyses for their 
-JASA publication. Creating a repository with the template can be done in the following way: 
+Alternatively, use Rscript, for example:
 
-Click on the "Use this template" button for [this GitHub template repository](https://github.com/jasa-acs/repro-template). (You'll need to be signed in to a GitHub account in order to see the button.)
+```bash
+Rscript --vanilla /path/to/Table-1/table1-main.R
+```
 
-![Click template button](https://docs.github.com/assets/cb-36544/images/help/repository/use-this-template-button.png)
-
-From there, author(s) can [follow these instructions](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template). However do not optionally select "**Include all branches**" as you do not need this for your own projects. 
+Results are saved in the corresponding folder. 
 
 
-### Step 2
+If you prefer **Ctrl+Enter**, first set the working directory in the R Console to the folder containing the selected script, for example:
 
-The author(s) can then directly edit (or replace) the manuscript template files in their own GitHub repository. Author(s) can also add their own data, code, and other files as needed. 
+```r
+setwd("/path/to/Table-1")
+```
 
-For guidance on getting started with git, we recommend the [Happy with git r](https://happygitwithr.com) tutorials.
+Replace this example path with the actual location of `Table-1`, `Table-2` or `Figure-1` on your computer. 
+Then execute the corresponding main script from the beginning, selecting complete code blocks.
 
-**Importantly, the authors should provide an overview of how to carry
-out the analyses presented in their manuscript in the `README.md` of their
-repository, replacing the content in this file.** This overview would
-generally refer to scripts/code files that execute the analyses and are
-placed either in the main directory or the `/code` subdirectory. The
-*Workflow* section of the ACC form should refer to this README.md as
-containing the instructions for how to reproduce the analyses.
 
-### Step 3
+## Remark
 
-Author(s) use `git commit` to track changes over time and use `git push`
-to push changes to a repository on the author(s) personal GitHub
-account.
+Because reproducing all configurations in Table 1 requires substantial computation time, the default run reproduces only the first row: `n = c(300,300)`, `p = 600`, `tau = 0.2`, with 1,000 Monte Carlo repetitions. 
 
-### Step 4
+Edit the settings at the top of `table1-main.R`:
 
-Author(s) submit a link to their GitHub repository as part of the [JASA
-Reproducibility review process](https://jasa-acs.github.io/repro-guide/),
-required upon submission of an invited revision.
+- `run_all <- TRUE`: reproduce all nine configurations.
+- `workers <- NULL`: choose parallel workers automatically from CPU availability, or you can set a positive integer, such as `workers <- 2L`, to choose manually.
 
-Note that since GitHub repositories can be deleted or made private at any time,
-they are not suitable as permanent storage for materials. 
-To ensure long-term availability, author(s) should also include  materials in the submission's supplementary material or place them in a permanent archive with a DOI, such as in Zenodo.
-
-### Step 5
-
-JASA Associate Editors for Reproducibility will review the materials in
-the GitHub repository of the authors and submit a
-reproducibility review as part of the standard JASA review process.
-Authors have the opportunity to respond to the review by making changes
-and pushing their changes to their personal GitHub repository.
-
-## Reproducibility materials file structure
-
-This template provides a suggested file structure for a JASA submission, but authors are free
-to modify this structure.
-
-The suggested components are as follows. Directories in the submission may have subdirectories to
-further organize the materials.
-
-1.  A `README.md` file - This file gives a short description of the
-    paper and an overview of how to carry out the analyses presented in their manuscript.
-2.  A `manuscript` directory - This directory will generally hold the source files
-    (often LaTeX or Rmd) for the manuscript and any files directly related to the
-    generation of the manuscript, including figure files.
-3.  A `data` directory - This directory will generally hold the real data files 
-    (or facsimile versions of them in place of confidential data) and simulated data files.
-    See `data/README.md` for more details. 
-4.  A `code` directory - This directory will generally hold 
-    source code files that contain the core code to implement the method and various utility/auxiliary functions.
-5.  An `output` directory - This directory will generally hold objects derived
-    from computations, including results of simulations or real data analyses. See `output/README.md` for more details.
-
-## Guidance on the use of reproducible environments
-
-Submissions may include the use of reproducible environments capturing
-state of a machine generating manuscript artifacts and even the
-manuscript itself. Here we discuss two types of reproducible
-environments and their use. Both virtual and package environments may be
-put in the `code` directory.
-
-### Package environments
-
-Package environments capture the set of packages used by a programming
-language needed to generate output. The R programming language has
-`renv`, `switchr` and others to accomplish this, Python has `venv`,
-`conda` and others, and Julia has native support (through the `Pkg`
-package). When submitting these types of environments, the following are
-suggested.
-
-1.  Clearly indicate (in the overall `README.md`) the language(s) used (including version) 
-    and the package environment tool used (e.g., `renv`, `conda`).
-2.  Use a single package environment for all reproducible content.
-3.  Prefer packages from package archives (CRAN, Bioconductor,
-    RForge.net for example).
-4.  If you use packages from a code repository (GitHub, GitLab, etc.)
-    then use a release version if possible, or indicate the commit used. You could also consider
-    forking the repository and providing a release.
-
-### Virtual environments
-
-Virtual environments such as Docker and Singlarity capture
-the entire computing environment in which computations were performed.
-In general, they are a more robust solution, capable of taking a
-“snapshot” of a machine, including any system-level utilities and
-external libraries needed to perform your computations. They have the
-advantage that reproducing materials means running the virtual
-environment, rather than recreating the programming language environment.
-If using a virtual environment, we ask that 
-you provide a definition file (e.g., a Dockerfile) or (perhaps better)
-a link to an image in a standard online registry, such as DockerHub.
-
-## References
-
-Gentleman, Robert, and Duncan Temple Lang. “[Statistical Analyses and
-Reproducible
-Research](http://biostats.bepress.com/cgi/viewcontent.cgi?article=1001&context=bioconductor).”
-(2004).
-
-Gentleman, Robert. “[Reproducible research: a bioinformatics case
-study](https://www.degruyter.com/document/doi/10.2202/1544-6115.1034/html).”
-Statistical applications in genetics and molecular biology 4.1 (2005).
-
-Marwick, Ben, and Bryan, Jennifer, and Attali, Dean, and Hollister,
-Jeffrey W. [rrrpkg Github Page](https://github.com/ropensci/rrrpkg).
+Table 2 and Figure 1 run their complete analyses by default and take only a few seconds on the tested computer.
